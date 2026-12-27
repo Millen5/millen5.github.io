@@ -105,6 +105,7 @@
 
     busy = true;
     show('Waiting for Pi Browser authorization…');
+    let stage = 'SDK initialization';
     let accessToken;
     let controller;
     let timer;
@@ -120,6 +121,7 @@
         throw error;
       }
 
+      stage = 'Pi authorization';
       const auth = await deadline(window.Pi.authenticate(['username','payments'], onIncompletePaymentFound), 90000);
       // Ignore auth.user, auth.uid, and auth.username entirely.
       accessToken = auth && auth.accessToken;
@@ -127,6 +129,7 @@
         throw new Error('No Pi access token returned.');
       }
 
+      stage = 'Server verification';
       show('Verifying your Pi account with App Studio…');
       controller = new AbortController();
       timer = setTimeout(() => controller.abort(), 90000);
@@ -140,7 +143,8 @@
         redirect: 'error',
         signal: controller.signal
       });
-      if (response.status !== 200) throw new Error('App Studio verification failed.');
+      if (response.status !== 200) { stage = 'Server verification HTTP ' + response.status; throw new Error('App Studio verification failed.'); }
+      stage = 'Session validation';
 
       const result = await response.json();
       const user = result && result.user;
@@ -158,7 +162,7 @@
       session = null;
       show(sdkTimedOut
         ? 'Pi Browser did not respond. Reload the page in Pi Browser to retry.'
-        : 'Sign-in not completed. Please retry in Pi Browser.');
+        : 'Sign-in failed at: ' + stage + '. Please retry in Pi Browser.');
     } finally {
       accessToken = undefined;
       if (timer !== undefined) clearTimeout(timer);
