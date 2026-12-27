@@ -18,9 +18,9 @@ function validate(p,o,pid,network,address,tx){
  p.amount===o.amount&&p.memo===o.memo&&p.metadata?.orderId===o.id&&p.metadata?.productId===o.product&&s&&!s.cancelled&&!s.user_cancelled);
  if(tx)check(p.transaction?.txid===tx&&p.transaction.verified===true&&s.transaction_verified===true&&s.developer_approved===true);
 }
-async function settle(db,uid,b,action){
+async function settle(db,uid,b,action,transport=request){
  const pid=b.paymentId;check(typeof pid==='string'&&/^[a-zA-Z0-9_-]{1,160}$/.test(pid),400);
- const api=(suffix='',body)=>request('https://api.minepi.com/v2/payments/'+pid+suffix,body,env.PI_NETWORK_API_KEY);
+ const api=(suffix='',body)=>transport('https://api.minepi.com/v2/payments/'+pid+suffix,body,env.PI_NETWORK_API_KEY);
  let p=await api();
  const o=(await db.query('select * from orders where id=$1 and uid=$2 and network=$3',[p.metadata?.orderId,uid,net])).rows[0];
  check(o&&(!o.pid||o.pid===pid));validate(p,o,pid,net,wallet);
@@ -28,8 +28,9 @@ async function settle(db,uid,b,action){
  if(action==='complete')check(typeof b.txid==='string'&&b.txid.length>0);
  if(tx)check(typeof tx==='string'&&/^[0-9a-f]{64}$/i.test(tx)&&p.transaction?.txid===tx);
  if(o.paid){check(!tx||o.tx===tx);return {paid:true}}
+ if(!o.pid)check(!(await db.query("select 1 from orders where network=$1 and uid=$2 and id<>$3 and pid is not null and (product='lifetime' or $4='lifetime')",[net,uid,o.id,o.product])).rowCount);
  check((await db.query('update orders set pid=$1 where id=$2 and (pid is null or pid=$1)',[pid,o.id])).rowCount===1);
- if(!p.status.developer_approved){check(!(await db.query("select 1 from orders where network=$1 and uid=$2 and id<>$3 and pid is not null and (product='lifetime' or $4='lifetime')",[net,uid,o.id,o.product])).rowCount);check(!tx);await api('/approve',{});p=await api();validate(p,o,pid,net,wallet);check(p.status.developer_approved)}
+ if(!p.status.developer_approved){check(!tx);await api('/approve',{});p=await api();validate(p,o,pid,net,wallet);check(p.status.developer_approved)}
  if(!tx)return {approved:true};
  check(p.transaction?.txid===tx&&p.status.developer_approved);
  check((await db.query('update orders set tx=$1 where id=$2 and (tx is null or tx=$1)',[tx,o.id])).rowCount===1);
@@ -92,4 +93,4 @@ const server=http.createServer(async(req,res)=>{
  }catch(e){res.writeHead([400,401,404,409,413,502,503].includes(e.status)?e.status:503).end('{"error":"Request not confirmed"}')}
 });
 if(require.main===module)server.listen(env.PORT||3000,'0.0.0.0');
-module.exports={server,validate,offers};
+module.exports={server,validate,offers,settle};

@@ -1,8 +1,7 @@
-/* Pi App Studio authentication for this static, public educational app. */
 (() => {
   'use strict';
 
-  const LOGIN_URL = 'https://backend.appstudio-u7cm9zhmha0ruwv8.piappengine.com/pi/auth/v1/login';
+  const base='https://forexmavins-academy-api.onrender.com', LOGIN_URL=base+'/login';
   const signIn = document.getElementById('piSignIn');
   const signOut = document.getElementById('piSignOut');
   const status = document.getElementById('piAuthStatus');
@@ -24,11 +23,62 @@
     signOut.hidden = !session;
   }
 
-  function onIncompletePaymentFound() {
-    // No payment scopes or payment operations are used by the Academy.
-    // Never initiate, approve, complete or cancel a payment from this callback.
-  }
 
+  const pending=new Set();
+  async function post(path,data={}){
+    const r=await fetch(base+path,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.sessionToken},body:JSON.stringify(data),redirect:'error',cache:'no-store',signal:AbortSignal.timeout(90000)});
+    if(!r.ok)throw Error('Unconfirmed');
+    return r.json()
+  }
+  async function refresh(){setAccess(await post('/access'))}
+  async function resume(){
+    for(const paymentId of pending){
+      const result=await post('/resume',{paymentId});
+      if(result.paid)pending.delete(paymentId)
+    }
+    await refresh();
+    show(pending.size?'Payment pending. Check Pi Wallet before retrying.':'Access updated · '+session.network)
+  }
+  function onIncompletePaymentFound(p){
+    if(!p?.identifier)return;
+    pending.add(p.identifier);
+    if(session&&!busy)resume().catch(()=>show('Payment pending. Sign in again to check.'))
+  }
+  async function buy(productId){
+    if(busy)return;
+    status.scrollIntoView({block:'center'});
+    if(!session){await signInWithPi();return}
+    if(!session.payments)return show('Payments unavailable.');
+    busy=true;
+    try{
+      show('Checking your order…');
+      const order=await post('/order',{productId});
+      if(order.resume){pending.add(order.resume);return await resume()}
+      show(session.network+' · Confirm the amount in Pi Wallet.');
+      await new Promise((resolve,reject)=>{
+        window.Pi.createPayment(order,{
+          onReadyForServerApproval(paymentId){
+            return post('/approve',{paymentId}).catch(reject)
+          },
+          onReadyForServerCompletion(paymentId,txid){
+            return post('/complete',{paymentId,txid}).then(r=>{
+              if(!r.paid)throw Error();
+              pending.delete(paymentId);resolve()
+            }).catch(reject)
+          },
+          onCancel(){resolve('cancel')},onError(){reject(Error())}
+        }).catch(reject)
+      }).then(async cancelled=>{
+        if(cancelled)return show('Payment cancelled.');
+        await refresh();show('Payment verified. Access unlocked.')
+      })
+    }catch{show('Purchase unconfirmed. Sign in again to check access before retrying.')}
+    finally{busy=false}
+  }
+  document.addEventListener('click',e=>{
+    const action=e.target.closest('[data-action]')?.dataset.action;
+    if(action?.startsWith('buy:'))buy(action.slice(4))
+  });
   function deadline(promise, ms) {
     let timer;
     return Promise.race([
@@ -70,7 +120,7 @@
         throw error;
       }
 
-      const auth = await deadline(window.Pi.authenticate(['username'], onIncompletePaymentFound), 90000);
+      const auth = await deadline(window.Pi.authenticate(['username','payments'], onIncompletePaymentFound), 90000);
       // Ignore auth.user, auth.uid, and auth.username entirely.
       accessToken = auth && auth.accessToken;
       if (typeof accessToken !== 'string' || !accessToken.trim()) {
@@ -79,7 +129,7 @@
 
       show('Verifying your Pi account with App Studio…');
       controller = new AbortController();
-      timer = setTimeout(() => controller.abort(), 30000);
+      timer = setTimeout(() => controller.abort(), 90000);
       // Exactly one exchange per sign-in; no direct calls to the Pi Platform API.
       const response = await fetch(LOGIN_URL, {
         method: 'POST',
@@ -100,10 +150,10 @@
         throw new Error('App Studio returned an invalid session.');
       }
       session = {
-        sessionToken: result.sessionToken,
+        sessionToken: result.sessionToken, payments: result.payments, network: result.network,
         user: { uid: user.uid, username: user.username }
       };
-      show('Pi account verified. Signed in for this browser session.');
+      if(result.payments)await resume().catch(()=>show('Access check pending. Sign in again.'));else show('Payments unavailable.');
     } catch (_) {
       session = null;
       show(sdkTimedOut
@@ -121,6 +171,7 @@
   signIn.addEventListener('click', signInWithPi);
   signOut.addEventListener('click', () => {
     if (busy) return;
+    post('/logout').catch(()=>{});pending.clear();setAccess();
     session = null;
     show('Signed out. Your learning progress remains saved on this device.');
   });
