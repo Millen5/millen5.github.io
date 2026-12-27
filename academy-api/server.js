@@ -82,7 +82,9 @@ async function route(req,b){
 }
 const server=http.createServer(async(req,res)=>{
  res.setHeader('Content-Type','application/json');res.setHeader('Cache-Control','no-store');
- res.setHeader('Access-Control-Allow-Origin','https://forexmavins-academy.onrender.com');
+ const origin=req.headers.origin;
+ res.setHeader('Vary','Origin');
+ if(['https://forexmavins-academy.onrender.com','https://forexmavinsacade9811.pinet.com'].includes(origin))res.setHeader('Access-Control-Allow-Origin',origin);
  res.setHeader('Access-Control-Allow-Headers','Authorization,Content-Type');res.setHeader('Access-Control-Allow-Methods','POST,OPTIONS');
  if(req.method==='OPTIONS')return res.writeHead(204).end();
  if(req.url==='/health')return res.end(JSON.stringify({online:true,configured:ready()}));
