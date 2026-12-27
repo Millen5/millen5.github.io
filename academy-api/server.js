@@ -10,12 +10,13 @@ async function request(url,body,key){
  const headers={'Content-Type':'application/json'};
  if(key)headers.Authorization='Key '+key;
  const r=await fetch(url,{method:body?'POST':'GET',headers,body:body&&JSON.stringify(body),redirect:'error',signal:AbortSignal.timeout(18000)});
- check(r.status===200,502);return r.json()
+ if(r.status!==200)console.warn('Pi upstream status',r.status);check(r.status===200,502);return r.json()
 }
 function validate(p,o,pid,network,address,tx){
  const s=p.status;
+ console.info('Payment validation checks',JSON.stringify({identifier:p.identifier===pid,direction:p.direction==='user_to_app',uid:p.user_uid===o.uid,network:p.network===network,wallet:p.to_address===address,amount:Number(p.amount)===Number(o.amount),memo:p.memo===o.memo,metadata:p.metadata?.orderId===o.id&&p.metadata?.productId===o.product}));
  check(p.identifier===pid&&p.direction==='user_to_app'&&p.user_uid===o.uid&&p.network===network&&p.to_address===address&&
- p.amount===o.amount&&p.memo===o.memo&&p.metadata?.orderId===o.id&&p.metadata?.productId===o.product&&s&&!s.cancelled&&!s.user_cancelled);
+ Number(p.amount)===Number(o.amount)&&p.memo===o.memo&&p.metadata?.orderId===o.id&&p.metadata?.productId===o.product&&s&&!s.cancelled&&!s.user_cancelled);
  if(tx)check(p.transaction?.txid===tx&&p.transaction.verified===true&&s.transaction_verified===true&&s.developer_approved===true);
 }
 async function settle(db,uid,b,action,transport=request){
@@ -92,7 +93,7 @@ const server=http.createServer(async(req,res)=>{
   check(req.method==='POST'&&req.headers['content-type']==='application/json',400);check(env.DATABASE_URL,503);
   let raw='';for await(const chunk of req){raw+=chunk;check(raw.length<16384,413)}
   res.end(JSON.stringify(await route(req,JSON.parse(raw))));
- }catch(e){res.writeHead([400,401,404,409,413,502,503].includes(e.status)?e.status:503).end('{"error":"Request not confirmed"}')}
+ }catch(e){console.warn('API request failed',req.url.split('?')[0],e.status||503,typeof e.code==='string'&&/^[A-Z0-9_]{1,30}$/.test(e.code)?e.code:'');res.writeHead([400,401,404,409,413,502,503].includes(e.status)?e.status:503).end('{"error":"Request not confirmed"}')}
 });
 if(require.main===module)server.listen(env.PORT||3000,'0.0.0.0');
 module.exports={server,validate,offers,settle};
