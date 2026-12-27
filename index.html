@@ -214,6 +214,7 @@
       .btn-outline { margin: 12px 0 0; }
     }
   </style>
+  <script defer src="https://sdk.minepi.com/pi-sdk.js"></script>
 </head>
 
 <body>
@@ -373,6 +374,44 @@
   (function () {
     var blogUrl = "https://beyondknownstories.blogspot.com";
 
+    // Allow normal navigation until Pi Browser reports ad support.
+    let ads, showing = false;
+    async function prepareAds() {
+      try {
+        const sdk = window.Pi;
+        await sdk.init({version: "2.0"});
+        if ((await sdk.nativeFeaturesList()).includes("ad_network")) ads = sdk.Ads;
+      } catch { /* Reading remains free when the SDK is unavailable. */ }
+    }
+    if (window.Pi) prepareAds();
+    else window.addEventListener("load", prepareAds, {once:true});
+
+    async function openStory(event) {
+      if (!ads || event.defaultPrevented || event.button !== 0 ||
+          event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const url = new URL(event.currentTarget.href);
+      if (url.origin !== blogUrl) return;
+      if (showing) { event.preventDefault(); return; }
+      try {
+        const seen = JSON.parse(sessionStorage.getItem("btkStories") || "[]");
+        if (seen.includes(url.pathname)) return;
+        const due = seen.length >= 3;
+        sessionStorage.setItem("btkStories", JSON.stringify(due ? [url.pathname] : seen.concat(url.pathname)));
+        if (!due || Date.now() - Number(sessionStorage.getItem("btkLastAd")) < 300000) return;
+        sessionStorage.setItem("btkLastAd", String(Date.now()));
+      } catch { return; }
+      event.preventDefault();
+      showing = true;
+      let timer;
+      try {
+        await Promise.race([ads.showAd("interstitial"), new Promise(resolve => { timer = setTimeout(resolve, 45000); })]);
+      } catch { /* No ad inventory or SDK error. */ }
+      finally {
+        clearTimeout(timer);
+        showing = false;
+        window.location.assign(url.href);
+      }
+    }
     window.renderBloggerPosts = function (data) {
       var box = document.getElementById("blog-articles");
       var status = document.getElementById("feed-status");
@@ -430,6 +469,7 @@
         var button = document.createElement("a");
         button.className = "read-link";
         button.href = href;
+        button.addEventListener("click", openStory);
         button.target = "_blank";
         button.rel = "noopener";
         button.textContent = "READ FULL STORY →";
