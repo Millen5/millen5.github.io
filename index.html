@@ -1,505 +1,148 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b0b0d">
-  <meta name="description" content="BEYOND THE KNOWN explores science, technology, artificial intelligence, cryptocurrency, financial markets and hidden truths.">
-  <title>BEYOND THE KNOWN | Exploring What Others Don't</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100c22">
+<meta name="description" content="BEYOND THE KNOWN — explore science, space, artificial intelligence, blockchain, financial markets and new ideas.">
+<title>BEYOND THE KNOWN | Knowledge Beyond Limits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23100c22'/%3E%3Ctext x='50' y='68' font-size='62' text-anchor='middle' fill='%23ffc56a'%3EB%3C/text%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--bg:#100c22;--surface:#211938;--surface2:#2a2046;--gold:#ffc56a;--text:#f8f5ff;--muted:#c4bad8;--line:#ffffff20}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.75 "Manrope",sans-serif;letter-spacing:.008em}h1,h2,h3,.brand,.btn,.eyebrow{font-family:"Orbitron","Manrope",sans-serif}a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}.wrap{width:min(1100px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:#100c22ed;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{font-weight:700;letter-spacing:.075em;white-space:nowrap;text-transform:uppercase;font-size:.92rem}.brand span,.eyebrow{color:var(--gold)}.links{display:flex;gap:21px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:.92rem}.links a:hover{color:var(--gold)}
+.hero{padding:105px 0 112px;background:radial-gradient(ellipse at 78% 12%,#7546aa70,transparent 52%),radial-gradient(ellipse at 8% 90%,#294a9270,transparent 53%)}.eyebrow{text-transform:uppercase;letter-spacing:.24em;font-size:.7rem;font-weight:700}.hero h1{font-size:clamp(2.55rem,7.2vw,5.15rem);font-weight:800;line-height:1.12;letter-spacing:-.045em;max-width:900px;margin:24px 0 28px;text-wrap:balance;text-transform:uppercase}.hero h1 em{font-style:normal;color:var(--gold);font-weight:800;text-shadow:0 8px 40px #ffc56a30}.lead{font-size:clamp(1.05rem,2.2vw,1.22rem);color:#ddd5eb;max-width:690px}.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 21px;border:1px solid #ffffff55;border-radius:12px;font-weight:750;transition:transform .18s,border-color .18s}.btn:hover{transform:translateY(-2px);border-color:var(--gold)}.btn.gold{background:var(--gold);color:#24152d;border-color:var(--gold)}
+section{padding:76px 0}h2{font-size:clamp(1.75rem,4vw,2.75rem);font-weight:700;line-height:1.2;letter-spacing:-.035em;margin:12px 0 16px}.muted{color:var(--muted);max-width:700px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px}.card{display:block;background:linear-gradient(145deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:19px;padding:25px;min-height:218px;transition:transform .18s,border-color .18s}.card:hover{transform:translateY(-3px);border-color:#ffc56a99}.symbol{font-size:2rem}.card h3{margin:14px 0 7px;font-size:1.2rem;font-weight:650;letter-spacing:-.035em}.card p{color:var(--muted);margin:0;font-size:.95rem}
+.mission{padding:clamp(26px,5vw,42px);border-radius:24px;background:linear-gradient(110deg,#3b2862,#211a45);border:1px solid #ffffff30}.mission p{color:#e0d8ed;max-width:780px}.pi-note{padding:22px 24px;border:1px solid #ffc56a66;background:#ffc56a12;border-radius:16px;color:#e9dfef}.pi-note strong{color:var(--gold)}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.9rem}footer .foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}.credit{width:100%;display:block;text-align:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:.82rem;letter-spacing:.08em;color:var(--muted)}.credit strong{color:var(--gold);font-weight:800}
+@media(max-width:760px){.featured-grid{grid-template-columns:1fr}.featured-card{min-height:0}.nav{align-items:flex-start;flex-direction:column;padding:15px 0;gap:11px}.links{gap:13px}.hero{padding:76px 0 82px}section{padding:56px 0}.grid{grid-template-columns:1fr}.card{min-height:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --bg: #0b0b0d;
-      --panel: #141417;
-      --gold: #d7b56d;
-      --text: #f5f2eb;
-      --muted: #aaa6a0;
-      --line: #29282a;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'DM Sans', sans-serif;
-      line-height: 1.7;
-    }
-    a { color: inherit; text-decoration: none; }
-    .container { width: min(1120px, 90%); margin: auto; }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(11,11,13,.94);
-      border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(12px);
-    }
-    .nav {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-    .brand {
-      font-weight: 700;
-      letter-spacing: 2px;
-      font-size: 17px;
-    }
-    .brand span { color: var(--gold); }
-    nav { display: flex; gap: 24px; flex-wrap: wrap; }
-    nav a { color: var(--muted); font-size: 13px; }
-    nav a:hover { color: var(--gold); }
-
-    .hero {
-      min-height: 590px;
-      display: flex;
-      align-items: center;
-      text-align: center;
-      background:
-        linear-gradient(rgba(8,8,10,.72), rgba(8,8,10,.94)),
-        radial-gradient(ellipse at 50% 20%, #4b3921 0%, #171519 48%, #0b0b0d 80%);
-      border-bottom: 1px solid var(--line);
-    }
-    .eyebrow {
-      color: var(--gold);
-      letter-spacing: 4px;
-      font-size: 11px;
-      font-weight: 700;
-      margin-bottom: 22px;
-    }
-    h1, h2, h3 { font-family: 'Playfair Display', serif; }
-    h1 {
-      font-size: clamp(42px, 8vw, 82px);
-      line-height: 1.08;
-      max-width: 900px;
-      margin: 0 auto 22px;
-    }
-    h1 span { color: var(--gold); }
-    .hero p {
-      max-width: 650px;
-      margin: 0 auto 32px;
-      color: #c5c0b8;
-      font-size: 17px;
-    }
-    .btn {
-      display: inline-block;
-      background: var(--gold);
-      color: #17130c;
-      padding: 13px 23px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      border-radius: 2px;
-      transition: .2s;
-    }
-    .btn:hover { background: #f0d18c; transform: translateY(-2px); }
-    .btn-outline {
-      background: transparent;
-      border: 1px solid var(--gold);
-      color: var(--gold);
-      margin-left: 10px;
-    }
-
-    section { padding: 90px 0; }
-    .section-head { margin-bottom: 35px; }
-    .tag {
-      color: var(--gold);
-      letter-spacing: 3px;
-      font-size: 10px;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-    h2 { font-size: clamp(30px, 5vw, 43px); line-height: 1.2; }
-    .muted { color: var(--muted); margin-top: 12px; }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      overflow: hidden;
-      transition: .25s;
-    }
-    .card:hover {
-      border-color: #806b43;
-      transform: translateY(-4px);
-    }
-    .card-content { padding: 24px; }
-    .card h3 { font-size: 22px; margin-bottom: 10px; }
-    .card p { color: var(--muted); font-size: 14px; }
-    .card img {
-      width: 100%;
-      height: 190px;
-      object-fit: cover;
-      display: block;
-      background: #242226;
-    }
-    .read-link {
-      display: inline-block;
-      color: var(--gold);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      margin-top: 20px;
-    }
-    .loading { color: var(--muted); padding: 20px 0; }
-
-    .category-card {
-      padding: 28px 22px;
-      min-height: 150px;
-    }
-    .category-card h3 { color: var(--gold); font-size: 20px; }
-    .category-card p { margin-top: 8px; }
-
-    .about {
-      background: #111114;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 55px;
-      align-items: center;
-    }
-    .about-copy p { color: var(--muted); margin-top: 18px; }
-    .about-panel {
-      padding: 38px;
-      border: 1px solid #51452f;
-      background: linear-gradient(145deg, #1d1a16, #111114);
-    }
-    .about-panel h3 { color: var(--gold); font-size: 28px; }
-    .about-panel p { color: var(--muted); margin-top: 12px; }
-
-    .pi-panel {
-      text-align: center;
-      padding: 55px 25px;
-      border: 1px solid #51452f;
-      background: linear-gradient(135deg, #211b12, #111114);
-    }
-    .pi-panel p {
-      max-width: 650px;
-      margin: 15px auto 25px;
-      color: var(--muted);
-    }
-
-    .contact { text-align: center; }
-    .contact p { color: var(--muted); margin: 15px auto 25px; }
-    footer {
-      padding: 30px 0;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 12px;
-      text-align: center;
-    }
-    footer span { color: var(--gold); }
-
-    @media (max-width: 760px) {
-      .nav { padding: 17px 0; align-items: flex-start; flex-direction: column; }
-      nav { gap: 14px; }
-      .hero { min-height: 540px; }
-      .grid, .about-grid { grid-template-columns: 1fr; }
-      section { padding: 65px 0; }
-      .btn-outline { margin: 12px 0 0; }
-    }
-  </style>
-  <script defer src="https://sdk.minepi.com/pi-sdk.js"></script>
-</head>
-
-<body>
-
-<header>
-  <div class="container nav">
-    <a class="brand" href="#home">BEYOND <span>THE KNOWN.</span></a>
-    <nav>
-      <a href="#home">HOME</a>
-      <a href="#articles">ARTICLES</a>
-      <a href="#explore">EXPLORE</a>
-      <a href="#about">ABOUT</a>
-      <a href="#contact">CONTACT</a>
-    </nav>
-  </div>
-</header>
-
-<main>
-  <section class="hero" id="home">
-    <div class="container">
-      <div class="eyebrow">KNOWLEDGE • DISCOVERY • PERSPECTIVE</div>
-      <h1>Explore What Lies <span>Beyond the Known.</span></h1>
-      <p>
-        A place where stories challenge perspectives, ideas inspire curiosity,
-        and knowledge takes you beyond the ordinary.
-      </p>
-      <a class="btn" href="#articles">DISCOVER OUR STORIES</a>
-      <a class="btn btn-outline" href="#about">OUR MISSION</a>
-    </div>
-  </section>
-
-  <section id="articles">
-    <div class="container">
-      <div class="section-head">
-        <div class="tag">FROM OUR EDITORIAL DESK</div>
-        <h2>Stories Worth Exploring.</h2>
-        <p class="muted">Discover our latest stories and perspectives.</p>
-      </div>
-
-      <div class="grid" id="blog-articles">
-        <p class="loading">Loading the latest stories...</p>
-      </div>
-      <p class="loading" id="feed-status" aria-live="polite"></p>
-
-      <div style="text-align:center;margin-top:35px">
-        <a class="btn" href="https://beyondknownstories.blogspot.com/" target="_blank" rel="noopener">
-          VIEW ALL ARTICLES
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section id="explore" style="background:#111114">
-    <div class="container">
-      <div class="section-head">
-        <div class="tag">EXPLORE OUR WORLD</div>
-        <h2>Knowledge Has No Boundaries.</h2>
-        <p class="muted">Explore the subjects shaping our world and our future.</p>
-      </div>
-
-      <div class="grid">
-        <article class="card category-card">
-          <h3>Science & Space</h3>
-          <p>Discover the universe, scientific breakthroughs and the mysteries of existence.</p>
-        </article>
-        <article class="card category-card">
-          <h3>Artificial Intelligence</h3>
-          <p>Explore intelligent machines, emerging technologies and humanity's future.</p>
-        </article>
-        <article class="card category-card">
-          <h3>Crypto & Blockchain</h3>
-          <p>Understand digital assets, blockchain innovation and the future of finance.</p>
-        </article>
-        <article class="card category-card">
-          <h3>Forex & Financial Markets</h3>
-          <p>Explore global markets, trading concepts and financial developments.</p>
-        </article>
-        <article class="card category-card">
-          <h3>Mysteries & Hidden Truths</h3>
-          <p>Question assumptions and investigate stories beyond the obvious.</p>
-        </article>
-        <article class="card category-card">
-          <h3>World & Society</h3>
-          <p>Examine the ideas, events and decisions shaping our shared future.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="about" id="about">
-    <div class="container about-grid">
-      <div class="about-copy">
-        <div class="tag">WHO WE ARE</div>
-        <h2>Curiosity Is Where Discovery Begins.</h2>
-        <p>
-          BEYOND THE KNOWN is an independent digital publication dedicated
-          to exploring ideas, knowledge, technology, finance and the stories
-          that shape our understanding of the world.
-        </p>
-        <p>
-          We believe meaningful questions lead to deeper understanding.
-          Our mission is to inform, challenge perspectives and encourage
-          readers to think beyond the familiar.
-        </p>
-      </div>
-
-      <div class="about-panel">
-        <h3>Our Philosophy</h3>
-        <p>
-          Don't simply accept what you see. Ask questions. Explore evidence.
-          Challenge assumptions. Discover new perspectives.
-        </p>
-        <p><strong>BEYOND THE KNOWN — Exploring What Others Don't.</strong></p>
-      </div>
-    </div>
-  </section>
-
-  <section id="pi">
-    <div class="container">
-      <div class="pi-panel">
-        <div class="tag">THE DIGITAL FRONTIER</div>
-        <h2>Exploring the Pi Network Ecosystem.</h2>
-        <p>
-          We are exploring opportunities in the evolving world of blockchain
-          and the Pi Network ecosystem. Official platform features will appear
-          here only when properly configured and tested.
-        </p>
-        <a class="btn" href="https://minepi.com/" target="_blank" rel="noopener">
-          EXPLORE PI NETWORK
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="contact" id="contact">
-    <div class="container">
-      <div class="tag">STAY CONNECTED</div>
-      <h2>Every Great Discovery Begins With a Question.</h2>
-      <p>Have a story, an idea or a question worth exploring? Connect with us.</p>
-      <a class="btn" href="https://beyondknownstories.blogspot.com/" target="_blank" rel="noopener">
-        VISIT OUR BLOG
-      </a>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="container">
-    © <span id="year"></span> BEYOND THE KNOWN. All rights reserved.
-    <br>Exploring What Others Don't.
-  </div>
-</footer>
-
+.article-filters{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}.filter-btn{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:9px 15px;font:600 .88rem Manrope,sans-serif;cursor:pointer}.filter-btn[aria-pressed="true"]{background:var(--gold);color:#24152d;border-color:var(--gold)}.article-search{width:100%;max-width:560px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font:inherit;margin:10px 0 18px}.article-search::placeholder{color:var(--muted)}.featured-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin:18px 0 30px;align-items:stretch}.featured-card{display:flex;flex-direction:column;align-items:flex-start;gap:10px;width:100%;min-width:0;min-height:230px;overflow:hidden;background:linear-gradient(145deg,#49316c,#211938);border:1px solid #ffc56a66;border-radius:18px;padding:clamp(18px,2.5vw,26px);cursor:pointer;color:var(--text);text-align:left;font:inherit;transition:transform .18s,border-color .18s}.featured-card:hover{transform:translateY(-3px);border-color:var(--gold)}.featured-card h3{font:700 clamp(1rem,1.35vw,1.12rem)/1.45 Orbitron,Manrope,sans-serif;letter-spacing:-.025em;overflow-wrap:anywhere;word-break:normal;margin:0}.featured-card p{font-size:.92rem;line-height:1.65;color:var(--muted);margin:0;overflow-wrap:anywhere}.featured-card .article-meta{margin-top:auto;padding-top:6px}.featured-card .read-label{margin-top:4px}.load-more{margin:24px 0}.article-card{cursor:pointer;text-align:left;width:100%;color:var(--text);font:inherit}.article-meta{font-size:.78rem;color:var(--gold);margin-top:10px}.article-card .read-label{display:inline-block;margin-top:16px;color:var(--gold);font-weight:700}.reader{display:none;margin-top:28px;padding:clamp(22px,4vw,38px);background:var(--surface);border:1px solid var(--line);border-radius:20px}.reader.open{display:block}.reader-content{color:#e8e1f1;overflow-wrap:anywhere}.reader-content img{max-width:100%;height:auto;border-radius:12px}.reader-content a{color:var(--gold);text-decoration:underline}.reader-content h2,.reader-content h3{margin-top:1.5em}.reader-close{margin:0 0 18px}
+/* Featured cards: stable single-column layout across Pi Browser screen sizes */
+#article-library #featured-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:16px!important;width:100%;max-width:760px;margin:18px auto 30px;align-items:stretch}
+#article-library #featured-grid .featured-card{display:flex!important;flex-direction:column;align-items:flex-start;width:100%!important;max-width:100%;min-width:0;min-height:0!important;height:auto;box-sizing:border-box;overflow-wrap:anywhere;white-space:normal;padding:22px 24px}
+#article-library #featured-grid .featured-card h3{display:block;width:100%;max-width:100%;font-size:clamp(1rem,4vw,1.2rem);line-height:1.45;letter-spacing:-.02em;overflow-wrap:anywhere;word-break:normal;white-space:normal}
+#article-library #featured-grid .featured-card p{width:100%;font-size:.95rem;line-height:1.65;overflow-wrap:anywhere;white-space:normal}
+#article-library #featured-grid .featured-card .article-meta{margin-top:8px}
+.topic-picker{margin:42px 0 30px;padding-top:28px;border-top:1px solid var(--line)}.topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}.topic-tile{display:flex;align-items:center;gap:12px;min-width:0;min-height:64px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font:600 .9rem Manrope,sans-serif;text-align:left;cursor:pointer}.topic-tile span{overflow-wrap:anywhere}.topic-tile:active,.topic-tile:focus-visible{border-color:var(--gold);outline:2px solid #ffc56a55}@media(max-width:420px){.topic-grid{grid-template-columns:1fr}.topic-tile{min-height:56px}}/* Compact article choices; featured latest posts remain unchanged */
+#article-library #article-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px;align-items:stretch}
+#article-library #article-grid .article-card{display:flex;flex-direction:column;align-items:flex-start;min-width:0;min-height:0;height:100%;padding:16px;border-radius:14px;overflow:hidden;box-sizing:border-box}
+#article-library #article-grid .article-card h3{font:650 .96rem/1.4 Manrope,sans-serif;letter-spacing:-.02em;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+#article-library #article-grid .article-card .article-meta{font-size:.72rem;margin:4px 0 8px}
+#article-library #article-grid .article-card p{font-size:.82rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+#article-library #article-grid .article-card .read-label{font-size:.82rem;margin-top:12px}
+@media(max-width:520px){#article-library #article-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#article-library #article-grid .article-card{padding:13px}#article-library #article-grid .article-card h3{font-size:.85rem;line-height:1.35}#article-library #article-grid .article-card p{font-size:.75rem;line-height:1.4}}
+</style>
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-52RRK0QHJZ"></script>
 <script>
-  document.getElementById("year").textContent = new Date().getFullYear();
-
-  (function () {
-    var blogUrl = "https://beyondknownstories.blogspot.com";
-
-    // Allow normal navigation until Pi Browser reports ad support.
-    let ads, showing = false;
-    async function prepareAds() {
-      try {
-        const sdk = window.Pi;
-        await sdk.init({version: "2.0"});
-        if ((await sdk.nativeFeaturesList()).includes("ad_network")) ads = sdk.Ads;
-      } catch { /* Reading remains free when the SDK is unavailable. */ }
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-52RRK0QHJZ');
+</script>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#home">✦ BEYOND <span>THE KNOWN</span></a><nav class="links" aria-label="Main navigation"><a href="#discover">Discover</a><a href="#about">About</a><a href="#pi">Pi Journey</a><a href="#article-library">Articles</a><a href="#pi-updates">Pi Updates</a><a href="https://beyondknownstories.blogspot.com/" target="_blank" rel="noopener noreferrer">Blog ↗</a></nav></div></header>
+<main>
+<section class="hero" id="home"><div class="wrap"><div class="eyebrow">Knowledge · Innovation · Discovery</div><h1>Go <em>beyond</em> what you know.</h1><p class="lead">Explore the ideas shaping our universe and our future — from space and artificial intelligence to blockchain, financial literacy and the mysteries of our world.</p><div class="actions"><a class="btn gold" href="#discover">Explore Topics</a><a class="btn" href="https://beyondknownstories.blogspot.com/" target="_blank" rel="noopener noreferrer">Read the Blog ↗</a></div></div></section>
+<section id="discover"><div class="wrap"><div class="eyebrow">Explore our universe</div><h2>Curiosity has no limits.</h2><p class="muted">Choose a field of discovery. Our articles and stories are published on the BEYOND THE KNOWN blog.</p><div class="actions"><a class="btn" href="#article-library">Browse all topics and articles ↓</a></div></div></section>
+<section id="article-library"><div class="wrap"><div class="eyebrow">Read inside the app</div><h2>Latest Articles</h2><p class="muted">Browse stories from BEYOND THE KNOWN. Choose a topic and open an article here without leaving the app.</p><h3>Featured from the latest posts</h3><div class="featured-grid" id="featured-grid" aria-label="Featured articles"><p class="muted">Loading featured articles…</p></div><label for="article-search" class="muted">Search articles</label><input class="article-search" id="article-search" type="search" placeholder="Search by title or keyword…" autocomplete="off"><div class="grid" id="article-grid" aria-live="polite"><div class="card"><p>Loading articles from BEYOND THE KNOWN…</p></div></div><div class="actions load-more"><button class="btn" id="load-more" type="button" hidden>Load more articles</button></div><div class="topic-picker"><h3>Explore by Topic</h3><p class="muted">Choose a topic to find articles you want to read.</p><div class="topic-grid" id="article-filters" aria-label="Choose a topic"><button class="topic-tile" type="button" data-filter="all">📚 <span>All Articles</span></button><button class="topic-tile" type="button" data-filter="science">🌌 <span>Science &amp; Space</span></button><button class="topic-tile" type="button" data-filter="ai">🤖 <span>Artificial Intelligence</span></button><button class="topic-tile" type="button" data-filter="crypto">⛓️ <span>Crypto &amp; Blockchain</span></button><button class="topic-tile" type="button" data-filter="finance">📈 <span>Financial Markets</span></button><button class="topic-tile" type="button" data-filter="mystery">🔎 <span>Mysteries &amp; Discovery</span></button></div></div><article class="reader" id="article-reader" aria-live="polite"><button class="btn reader-close" id="reader-close" type="button">← Back to articles</button><div class="eyebrow" id="reader-date"></div><h2 id="reader-title"></h2><div class="reader-content" id="reader-content"></div></article><p class="muted" id="article-status" role="status">Connecting to the BEYOND THE KNOWN blog…</p><p><a class="btn" href="https://beyondknownstories.blogspot.com/" target="_blank" rel="noopener noreferrer">Open original blog ↗</a></p></div></section><section id="pi-updates"><div class="wrap"><div class="eyebrow">Official ecosystem news</div><h2>Pi Network Updates</h2><p class="muted">A curated snapshot of recent announcements from Pi Network's official channels. Last checked: November 15, 2026. Open the original source for full details.</p><div class="grid">
+<a class="card" href="https://minepi.com/blog/" target="_blank" rel="noopener noreferrer"><div class="symbol">🤖</div><h3>Why Build on Pi: Developer Opportunities in the AI Era</h3><p><strong>November 12, 2026</strong><br>Pi highlights opportunities for developers as AI makes software development more accessible, with a focus on building and sustaining useful applications.</p><span class="eyebrow">Official Pi Blog ↗</span></a>
+<a class="card" href="https://minepi.com/ecosystem-summit/" target="_blank" rel="noopener noreferrer"><div class="symbol">🌍</div><h3>Pi Ecosystem Summit: Save the Dates!</h3><p><strong>November 6, 2026</strong><br>Pi announced its first Ecosystem Summit, scheduled for November 17–19, with developer showcases, technical discussions and a hackathon announcement.</p><span class="eyebrow">Summit details ↗</span></a>
+<a class="card" href="https://minepi.com/blog/developer-platform-updates/" target="_blank" rel="noopener noreferrer"><div class="symbol">🛠️</div><h3>Developer Platform and Ecosystem Updates</h3><p><strong>October 29, 2026</strong><br>Updates include a redesigned Developer Portal, BlockExplorer token tracking for Testnet assets, SoloHost AI-assisted packaging and PiVerify enhancements.</p><span class="eyebrow">Read official update ↗</span></a>
+</div><div class="pi-note" style="margin-top:22px"><strong>Editorial note:</strong> These summaries are based on official Pi Network announcements. Dates and details are shown so readers can distinguish confirmed announcements from speculation. This is a curated update section, not an automatic live news feed.</div><div class="actions"><a class="btn gold" href="https://minepi.com/blog/" target="_blank" rel="noopener noreferrer">All Pi announcements ↗</a><a class="btn" href="https://developers.minepi.com/docs/" target="_blank" rel="noopener noreferrer">Developer documentation ↗</a></div></div></section><section id="about"><div class="wrap"><div class="mission"><div class="eyebrow">Our mission</div><h2>Make complex knowledge accessible.</h2><p>BEYOND THE KNOWN is an independent digital knowledge platform created to inspire thoughtful exploration, evidence-based learning and informed conversations about science, technology, finance and our world.</p><a class="btn gold" href="https://beyondknownstories.blogspot.com/">Start Reading ↗</a></div></div></section>
+<section id="pi"><div class="wrap"><div class="eyebrow">Building for the future</div><h2>Our Pi Ecosystem journey</h2><p class="muted">BEYOND THE KNOWN is preparing native Pi Browser features for the Pi community. Pi payments and paid memberships are not currently enabled.</p><div class="pi-note"><strong>Security notice:</strong> BEYOND THE KNOWN will never ask you to enter or share your Pi Wallet passphrase.</div><div class="pi-note" style="margin-top:18px"><strong>Support independent knowledge:</strong><p id="pi-ad-status" aria-live="polite">Checking Pi Browser advertising support…</p><button class="btn gold" id="pi-interstitial-ad" type="button" disabled>View an ad</button></div></div></section>
+</main>
+<footer><div class="wrap foot"><span>© <span id="year">2026</span> BEYOND THE KNOWN</span><span>Educational content only · Not financial advice</span><span><a href="/beyond-known-pi/privacy.html">Privacy Policy</a></span><span class="credit">✦ Crafted & Published by <strong>LISSA MOSHI</strong> ✦</span></div></footer>
+<script>
+document.getElementById("year").textContent=new Date().getFullYear();
+(async function(){
+  const status = document.getElementById("pi-ad-status");
+  const button = document.getElementById("pi-interstitial-ad");
+  const setStatus = (message) => { status.textContent = message; };
+  if (!window.Pi) {
+    setStatus("Open this app in Pi Browser to check ad availability.");
+    return;
+  }
+  try {
+    await Pi.init({ version: "2.0" });
+    const features = await Pi.nativeFeaturesList();
+    if (!features.includes("ad_network")) {
+      setStatus("Ads are not supported by this Pi Browser version. Please update Pi Browser.");
+      return;
     }
-    if (window.Pi) prepareAds();
-    else window.addEventListener("load", prepareAds, {once:true});
-
-    async function openStory(event) {
-      if (!ads || event.defaultPrevented || event.button !== 0 ||
-          event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      const url = new URL(event.currentTarget.href);
-      if (url.origin !== blogUrl) return;
-      if (showing) { event.preventDefault(); return; }
-      try {
-        const seen = JSON.parse(sessionStorage.getItem("btkStories") || "[]");
-        if (seen.includes(url.pathname)) return;
-        const due = seen.length >= 3;
-        sessionStorage.setItem("btkStories", JSON.stringify(due ? [url.pathname] : seen.concat(url.pathname)));
-        if (!due || Date.now() - Number(sessionStorage.getItem("btkLastAd")) < 300000) return;
-        sessionStorage.setItem("btkLastAd", String(Date.now()));
-      } catch { return; }
-      event.preventDefault();
-      showing = true;
-      let timer;
-      try {
-        await Promise.race([ads.showAd("interstitial"), new Promise(resolve => { timer = setTimeout(resolve, 45000); })]);
-      } catch { /* No ad inventory or SDK error. */ }
-      finally {
-        clearTimeout(timer);
-        showing = false;
-        window.location.assign(url.href);
-      }
+    if (!Pi.Ads || typeof Pi.Ads.showAd !== "function") {
+      setStatus("Pi Ads are not available in this app environment yet.");
+      return;
     }
-    window.renderBloggerPosts = function (data) {
-      var box = document.getElementById("blog-articles");
-      var status = document.getElementById("feed-status");
-      if (!box) return;
-
-      box.innerHTML = "";
-      var entries = data && data.feed && data.feed.entry ? data.feed.entry : [];
-
-      if (!entries.length) {
-        box.innerHTML = '<p class="loading">No articles found. Visit our blog to explore all stories.</p>';
-        return;
+    setStatus("Pi Browser supports ads. Availability depends on Pi Ad Network approval and ad inventory.");
+    button.disabled = false;
+  } catch (error) {
+    setStatus("Pi Ads could not be initialized. Please try again in Pi Browser.");
+  }
+  button.addEventListener("click", async function(){
+    button.disabled = true;
+    try { sessionStorage.setItem("btkLastAd", String(Date.now())); } catch {}
+    setStatus("Requesting an advertisement…");
+    try {
+      const result = await Pi.Ads.showAd("interstitial");
+      if (result.result === "AD_CLOSED") {
+        setStatus("Thank you for supporting BEYOND THE KNOWN.");
+      } else if (result.result === "AD_NOT_AVAILABLE") {
+        setStatus("No advertisement is available right now. Please try again later.");
+      } else if (result.result === "ADS_NOT_SUPPORTED") {
+        setStatus("Ads are not supported by this Pi Browser version. Please update Pi Browser.");
+      } else {
+        setStatus("The advertisement could not be displayed. Please try again later.");
       }
-
-      entries.forEach(function (entry) {
-        var title = entry.title && entry.title.$t ? entry.title.$t : "Untitled story";
-        var link = (entry.link || []).find(function (item) {
-          return item.rel === "alternate";
-        });
-        var href = link && link.href ? link.href : blogUrl;
-
-        var summary = entry.summary && entry.summary.$t ? entry.summary.$t : "";
-        var plain = summary.replace(/<[^>]*>/g, " ")
-                           .replace(/&nbsp;/g, " ")
-                           .trim();
-        if (plain.length > 155) plain = plain.slice(0, 152) + "...";
-
-        var image = "";
-        if (entry.media$thumbnail && entry.media$thumbnail.url) {
-          image = entry.media$thumbnail.url.replace(/\/s72-c\//, "/s640/");
-        } else if (entry.content && entry.content.$t) {
-          var match = entry.content.$t.match(/<img[^>]+src=["']([^"']+)["']/i);
-          if (match) image = match[1];
-        }
-
-        var card = document.createElement("article");
-        card.className = "card";
-
-        if (image) {
-          var img = document.createElement("img");
-          img.src = image;
-          img.alt = title;
-          img.loading = "lazy";
-          card.appendChild(img);
-        }
-
-        var body = document.createElement("div");
-        body.className = "card-content";
-
-        var heading = document.createElement("h3");
-        heading.textContent = title;
-
-        var desc = document.createElement("p");
-        desc.textContent = plain || "Explore this story on our blog.";
-
-        var button = document.createElement("a");
-        button.className = "read-link";
-        button.href = href;
-        button.addEventListener("click", openStory);
-        button.target = "_blank";
-        button.rel = "noopener";
-        button.textContent = "READ FULL STORY →";
-
-        body.appendChild(heading);
-        body.appendChild(desc);
-        body.appendChild(button);
-        card.appendChild(body);
-        box.appendChild(card);
-      });
-
-      if (status) {
-        status.textContent = "Showing the latest " + entries.length + " stories from our blog.";
-      }
-    };
-
-    var feedScript = document.createElement("script");
-    feedScript.src = blogUrl +
-      "/feeds/posts/default?alt=json-in-script&max-results=6&callback=renderBloggerPosts";
-
-    feedScript.onerror = function () {
-      var box = document.getElementById("blog-articles");
-      if (box) {
-        box.innerHTML = '<p class="loading">Could not load articles automatically. Please visit our blog directly.</p>';
-      }
-    };
-
-    document.body.appendChild(feedScript);
-  })();
+    } catch (error) {
+      setStatus("The advertisement could not be displayed. Please try again later.");
+    } finally {
+      button.disabled = false;
+    }
+  });
+})();
 </script>
 
-</body>
-</html>
+<script>
+(function(){
+ const feedUrl="https://beyondknownstories.blogspot.com/feeds/posts/default?alt=json-in-script&max-results=30&callback=BTK_BLOGGER_FEED";
+ const grid=document.getElementById("article-grid"),status=document.getElementById("article-status"),filters=document.getElementById("article-filters"),reader=document.getElementById("article-reader"),search=document.getElementById("article-search"),featured=document.getElementById("featured-grid"),more=document.getElementById("load-more");
+ let posts=[],active="all",query="",visibleCount=6;
+
+ const terms={science:["science","space","universe","astronomy"],ai:["artificial intelligence","ai","machine learning"],crypto:["crypto","cryptocurrency","blockchain","bitcoin","pi network"],finance:["forex","financial","markets","trading","economics"],mystery:["mystery","mysteries","hidden truths","discovery"]};
+ function plain(s){const d=new DOMParser().parseFromString(s||"","text/html");return(d.body.textContent||"").replace(/\s+/g," ").trim();}
+ function safeContent(html){
+  const parsed=new DOMParser().parseFromString(html||"","text/html"),allowed=new Set(["P","BR","H2","H3","H4","UL","OL","LI","BLOCKQUOTE","STRONG","B","EM","I","A","IMG","DIV","SPAN","HR","TABLE","THEAD","TBODY","TR","TH","TD","PRE","CODE"]);
+  function copy(node){if(node.nodeType===3)return document.createTextNode(node.nodeValue);if(node.nodeType!==1)return document.createDocumentFragment();if(!allowed.has(node.tagName)){const frag=document.createDocumentFragment();node.childNodes.forEach(n=>frag.appendChild(copy(n)));return frag;}const el=document.createElement(node.tagName.toLowerCase());if(node.tagName==="A"){const u=node.getAttribute("href")||"";if(/^https:\/\//i.test(u)){el.href=u;el.target="_blank";el.rel="noopener noreferrer";}}if(node.tagName==="IMG"){const src=node.getAttribute("src")||"";if(/^https:\/\//i.test(src)){el.src=src;el.alt=node.getAttribute("alt")||"Article image";el.loading="lazy";}else return document.createDocumentFragment();}node.childNodes.forEach(n=>el.appendChild(copy(n)));return el;}
+  const out=document.createDocumentFragment();parsed.body.childNodes.forEach(n=>out.appendChild(copy(n)));return out;
+ }
+ function categoryText(p){return ((p.category||[]).map(c=>c.term||"").join(" ")+" "+p.title+" "+plain(p.summary)).toLowerCase();}
+ function matches(p,key){if(key==="all")return true;return(terms[key]||[]).some(t=>categoryText(p).includes(t));}
+ function makeCard(p,featuredMode){const b=document.createElement("button");b.type="button";b.className=featuredMode?"featured-card":"card article-card";const title=document.createElement("h3");title.textContent=p.title;const meta=document.createElement("div");meta.className="article-meta";meta.textContent=new Date(p.published).toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"});const excerpt=document.createElement("p");const txt=plain(p.summary||p.content);excerpt.textContent=txt.slice(0,featuredMode?120:190)+(txt.length>(featuredMode?120:190)?"…":"");const label=document.createElement("span");label.className="read-label";label.textContent="Read article →";b.append(title,meta,excerpt,label);b.addEventListener("click",()=>openPost(p));return b;}
+ function render(){const found=posts.filter(p=>matches(p,active)&&(query===""||(p.title+" "+plain(p.summary)+" "+plain(p.content)).toLowerCase().includes(query)));grid.textContent="";featured.textContent="";posts.slice(0,3).forEach(p=>featured.appendChild(makeCard(p,true)));if(!found.length){grid.textContent="";const empty=document.createElement("div");empty.className="card";empty.textContent="No articles match this search or topic yet.";grid.appendChild(empty);more.hidden=true;return;}found.slice(0,visibleCount).forEach(p=>grid.appendChild(makeCard(p,false)));more.hidden=found.length<=visibleCount;more.textContent="Load more articles ("+(found.length-visibleCount)+" remaining)"; }
+ function openPost(p){
+   try {
+     const key = p.id || p.title;
+     const seen = JSON.parse(sessionStorage.getItem("btkStories") || "[]");
+     if (!seen.includes(key)) {
+       const due = seen.length >= 3;
+       sessionStorage.setItem("btkStories", JSON.stringify(due ? [key] : seen.concat(key)));
+       const adButton = document.getElementById("pi-interstitial-ad");
+       if (due && !adButton.disabled && Date.now() - Number(sessionStorage.getItem("btkLastAd")) >= 300000) {
+         adButton.click();
+       }
+     }
+   } catch { /* Keep reading available without storage. */ }
+   if(typeof window.gtag==="function"){window.gtag("event","page_view",{page_title:p.title,page_location:location.origin+location.pathname+"?article="+encodeURIComponent(p.id||p.title),content_group:"Pi App Articles"});}document.getElementById("reader-title").textContent=p.title;document.getElementById("reader-date").textContent=new Date(p.published).toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"});const body=document.getElementById("reader-content");body.textContent="";body.appendChild(safeContent(p.content||p.summary||""));reader.classList.add("open");reader.scrollIntoView({behavior:"smooth",block:"start"});}
+ document.getElementById("reader-close").addEventListener("click",()=>reader.classList.remove("open"));
+ filters.addEventListener("click",e=>{const b=e.target.closest("button[data-filter]");if(!b)return;active=b.dataset.filter;visibleCount=6;filters.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));reader.classList.remove("open");render();});
+ search.addEventListener("input",()=>{query=search.value.trim().toLowerCase();visibleCount=6;render();});
+ more.addEventListener("click",()=>{visibleCount+=6;render();});
+ window.BTK_BLOGGER_FEED=function(data){try{posts=(data.feed.entry||[]).map(e=>({id:e.id?e.id.$t:"",title:e.title.$t,published:e.published.$t,summary:e.summary?e.summary.$t:"",content:e.content?e.content.$t:"",category:e.category||[]}));render();status.textContent=posts.length+" articles loaded from the BEYOND THE KNOWN blog.";if(!posts.length)status.textContent="No published articles were returned by the blog feed yet.";}catch(err){status.textContent="We could not read the blog feed. Please try again later."; }};
+ const s=document.createElement("script");s.src=feedUrl;s.onerror=()=>{status.textContent="The blog feed could not be reached. Please check your connection and try again.";};document.head.appendChild(s);
+})();
+</script></body></html>
