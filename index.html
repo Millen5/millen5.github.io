@@ -34,6 +34,43 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 #article-library #article-grid .article-card p{font-size:.82rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 #article-library #article-grid .article-card .read-label{font-size:.82rem;margin-top:12px}
 @media(max-width:520px){#article-library #article-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#article-library #article-grid .article-card{padding:13px}#article-library #article-grid .article-card h3{font-size:.85rem;line-height:1.35}#article-library #article-grid .article-card p{font-size:.75rem;line-height:1.4}}
+
+/* Readable editorial typography — preserve the space-inspired wordmark only. */
+body{font-family:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.65;letter-spacing:0}
+h1,h2,h3,.btn,.eyebrow{font-family:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.brand{font-family:"Orbitron","Manrope",sans-serif}
+.hero h1{font-size:clamp(2.35rem,6.5vw,4.6rem);line-height:1.16;letter-spacing:-.04em;text-transform:none}
+h2{line-height:1.25;letter-spacing:-.025em}
+h3{line-height:1.4;letter-spacing:-.01em}
+.btn{font-weight:650}
+.eyebrow{letter-spacing:.12em}
+#article-library #featured-grid .featured-card{padding:20px 22px;gap:10px;background:linear-gradient(145deg,#302347,#211938);border-color:#ffffff24}
+#article-library #featured-grid .featured-card h3{font:700 clamp(1.125rem,3.8vw,1.35rem)/1.45 "Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.015em;overflow-wrap:break-word;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+#article-library #featured-grid .featured-card p{font-size:1rem;line-height:1.65;color:#d6cee2;overflow-wrap:break-word;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+#article-library #featured-grid .featured-card .read-label{color:var(--gold);font-size:.9rem;font-weight:700}
+#article-library #article-grid .article-card h3{font:700 1.05rem/1.45 "Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;overflow-wrap:break-word}
+#article-library #article-grid .article-card p{font-size:.95rem;line-height:1.6;color:#d6cee2}
+.reader{max-width:780px;margin-left:auto;margin-right:auto}
+#reader-title{font-size:clamp(1.5rem,5vw,2.15rem);line-height:1.35;overflow-wrap:break-word}
+.reader-content{font:400 1.0625rem/1.85 "Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:0;color:#eee9f5;overflow-wrap:break-word}
+.reader-content p{margin:0 0 1.2em}
+.reader-content h2,.reader-content h3,.reader-content h4{font-family:inherit;line-height:1.4}
+@media(max-width:760px){
+ html{scroll-padding-top:115px}
+ .nav{gap:9px;padding:12px 0;min-height:0}
+ .brand{font-size:.85rem}
+ .links{max-width:100%;width:100%;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;gap:17px;font-size:.875rem;padding:3px 0 6px;scrollbar-width:thin}
+ .links a{flex:none}
+ .hero{padding:54px 0 60px}
+ section{padding:44px 0}
+ #article-library #featured-grid .featured-card{padding:18px;gap:9px}
+ #article-library #article-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ #article-library #article-grid .article-card{padding:17px}
+ #article-library #article-grid .article-card h3{font-size:1.05rem}
+ #article-library #article-grid .article-card p{font-size:.95rem}
+ .reader{padding:18px 16px}
+}
+
 </style>
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-52RRK0QHJZ"></script>
@@ -122,7 +159,9 @@ document.getElementById("year").textContent=new Date().getFullYear();
  }
  function categoryText(p){return ((p.category||[]).map(c=>c.term||"").join(" ")+" "+p.title+" "+plain(p.summary)).toLowerCase();}
  function matches(p,key){if(key==="all")return true;return(terms[key]||[]).some(t=>categoryText(p).includes(t));}
- function makeCard(p,featuredMode){const b=document.createElement("button");b.type="button";b.className=featuredMode?"featured-card":"card article-card";const title=document.createElement("h3");title.textContent=p.title;const meta=document.createElement("div");meta.className="article-meta";meta.textContent=new Date(p.published).toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"});const excerpt=document.createElement("p");const txt=plain(p.summary||p.content);excerpt.textContent=txt.slice(0,featuredMode?120:190)+(txt.length>(featuredMode?120:190)?"…":"");const label=document.createElement("span");label.className="read-label";label.textContent="Read article →";b.append(title,meta,excerpt,label);b.addEventListener("click",()=>openPost(p));return b;}
+ function displayTitle(value){const title=String(value||"").trim();if(!title||title!==title.toLocaleUpperCase()||title===title.toLocaleLowerCase())return title;const acronyms=/\b(ai|agi|btc|eth|nft|nfts|kyc|usd|usdt|pi|sdk|api|nasa|dna|gpt|forex)\b/gi;return title.toLocaleLowerCase().replace(/(^|[.!?]\s+|:\s+)(\p{L})/gu,(_,prefix,c)=>prefix+c.toLocaleUpperCase()).replace(acronyms,w=>w.toLowerCase()==="pi"?"Pi":w.toLowerCase()==="forex"?"Forex":w.toUpperCase());}
+ function previewText(p){let t=plain(p.summary||p.content);const title=plain(p.title);if(title&&t.toLocaleLowerCase().startsWith(title.toLocaleLowerCase()))t=t.slice(title.length).replace(/^[\s:–—-]+/,"");if(!t)t=plain(p.content);if(title&&t.toLocaleLowerCase().startsWith(title.toLocaleLowerCase()))t=t.slice(title.length).trim();return t;}
+ function makeCard(p,featuredMode){const b=document.createElement("button");b.type="button";b.className=featuredMode?"featured-card":"card article-card";const title=document.createElement("h3");title.textContent=displayTitle(p.title);const meta=document.createElement("div");meta.className="article-meta";meta.textContent=new Date(p.published).toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"});const excerpt=document.createElement("p");const txt=previewText(p);excerpt.textContent=txt.slice(0,featuredMode?120:190)+(txt.length>(featuredMode?120:190)?"…":"");const label=document.createElement("span");label.className="read-label";label.textContent="Read article →";b.append(title,meta,excerpt,label);b.addEventListener("click",()=>openPost(p));return b;}
  function render(){const found=posts.filter(p=>matches(p,active)&&(query===""||(p.title+" "+plain(p.summary)+" "+plain(p.content)).toLowerCase().includes(query)));grid.textContent="";featured.textContent="";posts.slice(0,3).forEach(p=>featured.appendChild(makeCard(p,true)));if(!found.length){grid.textContent="";const empty=document.createElement("div");empty.className="card";empty.textContent="No articles match this search or topic yet.";grid.appendChild(empty);more.hidden=true;return;}found.slice(0,visibleCount).forEach(p=>grid.appendChild(makeCard(p,false)));more.hidden=found.length<=visibleCount;more.textContent="Load more articles ("+(found.length-visibleCount)+" remaining)"; }
  function openPost(p){
    try {
@@ -137,7 +176,7 @@ document.getElementById("year").textContent=new Date().getFullYear();
        }
      }
    } catch { /* Keep reading available without storage. */ }
-   if(typeof window.gtag==="function"){window.gtag("event","page_view",{page_title:p.title,page_location:location.origin+location.pathname+"?article="+encodeURIComponent(p.id||p.title),content_group:"Pi App Articles"});}document.getElementById("reader-title").textContent=p.title;document.getElementById("reader-date").textContent=new Date(p.published).toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"});const body=document.getElementById("reader-content");body.textContent="";body.appendChild(safeContent(p.content||p.summary||""));reader.classList.add("open");reader.scrollIntoView({behavior:"smooth",block:"start"});}
+   if(typeof window.gtag==="function"){window.gtag("event","page_view",{page_title:p.title,page_location:location.origin+location.pathname+"?article="+encodeURIComponent(p.id||p.title),content_group:"Pi App Articles"});}document.getElementById("reader-title").textContent=displayTitle(p.title);document.getElementById("reader-date").textContent=new Date(p.published).toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"});const body=document.getElementById("reader-content");body.textContent="";body.appendChild(safeContent(p.content||p.summary||""));reader.classList.add("open");reader.scrollIntoView({behavior:"smooth",block:"start"});}
  document.getElementById("reader-close").addEventListener("click",()=>reader.classList.remove("open"));
  filters.addEventListener("click",e=>{const b=e.target.closest("button[data-filter]");if(!b)return;active=b.dataset.filter;visibleCount=6;filters.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));reader.classList.remove("open");render();});
  search.addEventListener("input",()=>{query=search.value.trim().toLowerCase();visibleCount=6;render();});
