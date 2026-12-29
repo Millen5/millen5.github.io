@@ -173,6 +173,30 @@ h3{line-height:1.4}
  .magazine-copy{padding:16px;gap:9px}
 }
 
+
+/* High contrast and approved two-line headline */
+:root{--text:#ffffff;--muted:#eeeeF1;--gold:#ffd58c}
+body{color:var(--text)}
+.brand,.hero h1,h2,h3,#reader-title,.reader-content h2,.reader-content h3,.reader-content h4{color:#ffffff}
+.brand span,.nav-menu summary,.eyebrow,.hero .eyebrow,.hero h1 em,h2 em{color:var(--gold)}
+.hero h1{font-size:clamp(19px,4vw,58px);font-weight:400;letter-spacing:-.037em;line-height:1.23;max-width:none}
+.hero h1 .hero-line{display:block;white-space:nowrap}
+.hero h1 em{font-style:italic;letter-spacing:-.034em}
+.links,.hero .lead,.hero .secondary-link,.muted,.card p,.mission p,.pi-note,.reader-content,footer,.credit{color:#eeeeF1}
+.hero .editorial-link,#discover .editorial-link,.read-label,.article-meta,.credit strong{color:var(--gold)}
+#article-library #featured-grid .featured-card h3,#article-library #article-grid .article-card h3{color:#ffffff}
+#article-library #featured-grid .featured-card p,#article-library #article-grid .article-card p{color:#eeeeF1}
+#article-library #featured-grid .featured-card .article-meta,#article-library #article-grid .article-card .article-meta,#article-library #featured-grid .featured-card .read-label,#article-library #article-grid .article-card .read-label{color:var(--gold)}
+.article-search::placeholder{color:#dcdce1}
+.hero-rule{background:var(--gold)}
+.btn{color:#ffffff}
+.btn.gold{color:#111218}
+@media(max-width:760px){
+ .hero h1{font-size:clamp(16px,5.75vw,42px);line-height:1.28;letter-spacing:-.045em}
+ .hero h1 em{letter-spacing:-.035em}
+}
+@media(max-width:320px){.hero h1{font-size:5.65vw}}
+
 </style>
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-52RRK0QHJZ"></script>
@@ -186,7 +210,7 @@ gtag('config','G-52RRK0QHJZ');
 <body>
 <header><div class="wrap nav"><a class="brand" href="#home" aria-label="Beyond the Known home">BEYOND <span>THE KNOWN</span></a><nav class="links" aria-label="Main navigation"><a class="primary-link" href="#discover">Discover</a><a href="#about">About</a><a href="#pi">Pi Journey</a><a class="primary-link" href="#article-library">Articles</a><a class="primary-link" href="#pi-updates">Pi Updates</a><a href="https://beyondknownstories.blogspot.com/" target="_blank" rel="noopener noreferrer">Blog ↗</a></nav><details class="nav-menu"><summary aria-label="More navigation">☰</summary><div class="extra-links"><a href="#about">About</a><a href="#pi">Pi Journey</a><a href="https://beyondknownstories.blogspot.com/" target="_blank" rel="noopener noreferrer">Blog ↗</a></div></details></div></header><script>document.querySelectorAll(".nav-menu a").forEach(a=>a.addEventListener("click",()=>{document.querySelector(".nav-menu").open=false;}));</script>
 <main>
-<section class="hero" id="home"><div class="wrap"><div class="eyebrow">The art of discovery</div><h1>Beyond the<br>ordinary.<br><em>Into the unknown.</em></h1><div class="hero-rule" aria-hidden="true"></div><p class="lead">A deeper perspective on science, technology and the mysteries of our universe.</p><div class="actions"><a class="editorial-link" href="#article-library">Begin exploring <span aria-hidden="true">→</span></a><a class="secondary-link" href="https://beyondknownstories.blogspot.com/" target="_blank" rel="noopener noreferrer">Read the blog ↗</a></div></div></section>
+<section class="hero" id="home"><div class="wrap"><div class="eyebrow">The art of discovery</div><h1><span class="hero-line">BEYOND THE ORDINARY.</span><em class="hero-line">INTO THE UNKNOWN.</em></h1><div class="hero-rule" aria-hidden="true"></div><p class="lead">A deeper perspective on science, technology and the mysteries of our universe.</p><div class="actions"><a class="editorial-link" href="#article-library">Begin exploring <span aria-hidden="true">→</span></a><a class="secondary-link" href="https://beyondknownstories.blogspot.com/" target="_blank" rel="noopener noreferrer">Read the blog ↗</a></div></div></section>
 <section id="discover"><div class="wrap"><h2>Discover by topic</h2><a class="editorial-link" href="#article-filters">Explore topics →</a></div></section>
 <section id="article-library"><div class="wrap"><h2>The latest <em>stories.</em></h2><div class="featured-grid" id="featured-grid" aria-label="Featured articles"><p class="muted">Loading featured articles…</p></div><h3 class="article-library-heading">Article Library</h3><label for="article-search" class="muted">Search articles</label><input class="article-search" id="article-search" type="search" placeholder="Search by title or keyword…" autocomplete="off"><div class="grid" id="article-grid" aria-live="polite"><div class="card"><p>Loading articles from BEYOND THE KNOWN…</p></div></div><div class="actions load-more"><button class="btn" id="load-more" type="button" hidden>Load more articles</button></div><div class="topic-picker"><h3>Explore by Topic</h3><p class="muted">Choose a topic to find articles you want to read.</p><div class="topic-grid" id="article-filters" aria-label="Choose a topic"><button class="topic-tile" type="button" data-filter="all">📚 <span>All Articles</span></button><button class="topic-tile" type="button" data-filter="science">🌌 <span>Science &amp; Space</span></button><button class="topic-tile" type="button" data-filter="ai">🤖 <span>Artificial Intelligence</span></button><button class="topic-tile" type="button" data-filter="crypto">⛓️ <span>Crypto &amp; Blockchain</span></button><button class="topic-tile" type="button" data-filter="finance">📈 <span>Financial Markets</span></button><button class="topic-tile" type="button" data-filter="mystery">🔎 <span>Mysteries &amp; Discovery</span></button></div></div><article class="reader" id="article-reader" aria-live="polite"><button class="btn reader-close" id="reader-close" type="button">← Back to articles</button><div class="eyebrow" id="reader-date"></div><h2 id="reader-title"></h2><div class="reader-content" id="reader-content"></div></article><p class="muted" id="article-status" role="status">Connecting to the BEYOND THE KNOWN blog…</p><p><a class="btn" href="https://beyondknownstories.blogspot.com/" target="_blank" rel="noopener noreferrer">Open original blog ↗</a></p></div></section><section id="pi-updates"><div class="wrap"><div class="eyebrow">Official ecosystem news</div><h2>Pi Network Updates</h2><p class="muted">A curated snapshot of recent announcements from Pi Network's official channels. Last checked: November 15, 2026. Open the original source for full details.</p><div class="grid">
 <a class="card" href="https://minepi.com/blog/" target="_blank" rel="noopener noreferrer"><div class="symbol">🤖</div><h3>Why Build on Pi: Developer Opportunities in the AI Era</h3><p><strong>November 12, 2026</strong><br>Pi highlights opportunities for developers as AI makes software development more accessible, with a focus on building and sustaining useful applications.</p><span class="eyebrow">Official Pi Blog ↗</span></a>
